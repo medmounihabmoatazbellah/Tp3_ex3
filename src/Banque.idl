@@ -1,0 +1,18 @@
+module BanqueModule {
+    interface Compte {
+        readonly attribute string titulaire;
+        readonly attribute long numero;
+        readonly attribute float solde;
+
+        void credit(in float montant);
+        void debit(in float montant);
+        void prelevement(in Compte destination, in float montant);
+        long nombre_operations();
+    };
+
+    interface GestionBanque {
+            Compte nouveau_compte(in string titulaire, in long numero, in float soldeInitial);
+            Compte chercher_compte(in long numero); // Added this
+    };
+
+};
